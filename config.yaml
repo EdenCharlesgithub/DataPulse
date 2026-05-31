@@ -1,0 +1,45 @@
+data_dir: data
+
+pipelines:
+  orders:
+    freshness_max_minutes: 3
+    min_rows: 100
+    max_null_pct:
+      customer_id: 0.0
+      payment_value: 2.0
+      order_status: 0.0
+    required_columns:
+      - order_id
+      - customer_id
+      - order_status
+      - order_purchase_timestamp
+      - payment_value
+
+  products:
+    freshness_max_minutes: 5
+    min_rows: 50
+    max_null_pct:
+      product_id: 0.0
+      product_category_name: 5.0
+      product_weight_g: 3.0
+    required_columns:
+      - product_id
+      - product_category_name
+      - product_weight_g
+      - price
+
+  reviews:
+    freshness_max_minutes: 3
+    min_rows: 80
+    max_null_pct:
+      review_id: 0.0
+      review_score: 0.0
+    required_columns:
+      - review_id
+      - order_id
+      - review_score
+      - review_creation_date
+
+alerts:
+  cooldown_minutes: 10
+  email_to: "your@email.com"

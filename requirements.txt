@@ -1,0 +1,8 @@
+streamlit
+streamlit-autorefresh
+pandas
+plotly
+pyyaml
+python-dotenv
+numpy
+requests
